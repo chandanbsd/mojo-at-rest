@@ -37,7 +37,8 @@ stateDiagram-v2
 - [ ] A container file in the repository, run with Podman on the engineer's Mac, gives a Linux environment where a Mojo program compiles and runs.
 - [ ] CI shows the same program compiling and running on Linux x86-64.
 - [ ] A `flags/` folder holds one file per flag and says what a flag records.
-- [ ] A pull request with an open flag fails CI and cannot be merged.
+- [ ] The GitHub repository is public.
+- [ ] A pull request with an open flag fails CI, and GitHub refuses to merge it.
 - [ ] CI fails when Mojo code in the repository uses Python.
 - [ ] The standard and the three ADRs listed under Settles are written.
 - [ ] There is no framework code. The HTTP server is designed next, in its own file.
@@ -106,6 +107,10 @@ Not taken: Docker, the recommendation, for being the most widely used. Apple con
 ### D11. The HTTP server is the first feature
 Why: everything that handles a request sits on it, and it is likely to meet Mojo's limits first.
 Not taken: dependency injection first, because nothing could be served yet. The ORM first, because it starts with choosing a database.
+
+### D12. The repository is public
+Why: GitHub enforces the merge block (D3) for free only on a public repository.
+Not taken: GitHub Pro, the recommendation, which keeps the code private for a monthly fee. Staying private on the free plan, because a failing check would not stop a merge.
 
 ## Settles
 
