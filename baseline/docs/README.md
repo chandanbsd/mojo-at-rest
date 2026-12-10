@@ -37,19 +37,19 @@ pixi, Mojo and GCC are not installed on your machine: they live in the container
    ```sh
    podman build -t mojo-at-rest -f Containerfile .
    ```
-   ran on `9c44bc8`: succeeded, from cache
+   ran on `ab5f046`: succeeded, from cache
 3. Build and run the Mojo program.
    ```sh
    podman run --rm -v "$PWD":/workspace mojo-at-rest pixi run --locked hello
    ```
-   ran on `9c44bc8`: printed `Mojo is working`. The first run on a fresh clone downloads the toolchain into `.pixi/`.
+   ran on `ab5f046`: printed `Mojo is working`. The first run on a fresh clone downloads the toolchain into `.pixi/`.
 4. Run the checks.
    ```sh
    python3 .github/scripts/check_flags.py
    python3 .github/scripts/check_no_python.py
    python3 baseline/check.py
    ```
-   ran on `9c44bc8`: `no open flags`, `no Python in Mojo code`, 0 errors
+   ran on `ab5f046`: `no open flags`, `no Python in Mojo code`, 0 errors
 
 There are no tests ([why](../adr/no-tests-until-the-suite-is-designed.md)).
 
