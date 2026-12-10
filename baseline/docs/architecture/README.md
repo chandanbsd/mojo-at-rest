@@ -12,7 +12,8 @@ The base for a framework written in Mojo. It holds a pinned toolchain, a Linux c
 | Linux only (x86-64 and ARM), developed in Podman | `pixi.toml`, `Containerfile` | [ADR](../../adr/linux-only-developed-in-podman.md) |
 | No tests of any kind yet | no test files exist | [ADR](../../adr/no-tests-until-the-suite-is-designed.md) |
 | The container starts from the official pixi image | `Containerfile` | no ADR; approved in [flag 0001](../../../flags/0001-container-base-image.md) |
-| GCC 16 links Mojo programs | `pixi.toml` | no ADR; approved in [flag 0002](../../../flags/0002-gcc-as-c-compiler.md) |
+| The C compiler comes from pixi and builds against glibc 2.34 | `pixi.toml` | [ADR](../../adr/mojo-is-pinned-and-installed-with-pixi.md) |
+| That compiler is GCC 16 | `pixi.toml` | no ADR; approved in [flag 0002](../../../flags/0002-gcc-as-c-compiler.md) |
 | CI runs Mojo in the same container | `.github/workflows/foundations.yml` | no ADR; approved in [flag 0004](../../../flags/0004-ci-uses-the-container.md) |
 
 ## Big picture
@@ -116,7 +117,7 @@ sequenceDiagram
     participant B as baseline check workflow
 
     E->>G: open or update a pull request
-    par three jobs
+    par four jobs
         G->>F: no open flags
         F-->>G: pass or fail
     and
@@ -141,4 +142,5 @@ There are no tests, by [decision](../../adr/no-tests-until-the-suite-is-designed
 ## Known limits
 
 - CI builds and runs Mojo on x86-64 only. `pixi.toml` also lists `linux-aarch64`, and no job runs it.
-- `check_no_python.py` matches text. It misses `import os, python` and a direct C call into Python (tried against its pattern on `9c44bc8`; [flag 0005](../../../flags/0005-how-python-is-detected.md) accepts the C call gap).
+- Built programs need glibc 2.34 or newer where they run, such as Ubuntu 22.04 or Debian 12. This is a Mojo 1.2.0 limitation accepted in the [ADR](../../adr/mojo-is-pinned-and-installed-with-pixi.md).
+- `check_no_python.py` matches text, so it misses a direct C call into Python (tried against its pattern on `ab5f046`). [Flag 0005](../../../flags/0005-how-python-is-detected.md) accepts this.
