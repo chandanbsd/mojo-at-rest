@@ -4,6 +4,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+# FLAG-0005
 USES_PYTHON = re.compile(
     r"^\s*(from|import)\s+(std\.)?python\b"
     r"|^\s*from\s+std\s+import\s.*\bpython\b"

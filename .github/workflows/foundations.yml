@@ -1,0 +1,30 @@
+name: foundations
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  flags:
+    name: no open flags
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 .github/scripts/check_flags.py
+
+  no-python:
+    name: no Python in Mojo code
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 .github/scripts/check_no_python.py
+
+  mojo:
+    name: Mojo runs on x86-64
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      # FLAG-0004
+      - run: podman build -t mojo-at-rest -f Containerfile .
+      - run: podman run --rm -v "$PWD":/workspace mojo-at-rest pixi run --locked hello
