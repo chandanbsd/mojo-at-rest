@@ -107,8 +107,8 @@ It reads only `baseline/`: required sections in documents, Mermaid blocks, links
 |---|---|
 | Install pixi straight on the CI machine | [Flag 0004](../../../flags/0004-ci-uses-the-container.md): using the container also checks the `Containerfile`, in the environment used on the Mac. |
 | Inspect built programs for a loaded Python interpreter | [Flag 0005](../../../flags/0005-how-python-is-detected.md): the import is the normal route, and there is no built framework to inspect. |
-| Write the check scripts in Mojo | The [ADR](../../adr/framework-is-mojo-plus-approved-c-libraries.md) lets repository scripts use any language. `inferred`: Python was picked because the CI machine can run it with no setup. |
-| One job that runs every check | `inferred`: separate jobs show which rule failed at a glance and do not hide later failures. |
+| Write the check scripts in Mojo | The [ADR](../../adr/framework-is-mojo-plus-approved-c-libraries.md) lets repository scripts use any language. Python was picked because the CI machine can run it with no setup. |
+| One job that runs every check | Separate jobs show which rule failed at a glance and do not hide later failures. |
 
 ## Pitfalls and failure modes
 

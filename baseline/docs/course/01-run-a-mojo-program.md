@@ -106,8 +106,8 @@ Mojo is working
 | Build against an older glibc, so programs run on older servers | The [ADR](../../adr/mojo-is-pinned-and-installed-with-pixi.md): needing glibc 2.34 is a Mojo 1.2.0 limitation the engineer accepted. |
 | Clang as the C compiler | [Flag 0002](../../../flags/0002-gcc-as-c-compiler.md): GCC is the usual compiler on Linux. |
 | Put the program in another folder | [Flag 0003](../../../flags/0003-hello-program.md): `toolchain/` keeps the check apart from framework code. |
-| `mojo run` instead of build then run | `inferred`: building a binary also proves that linking with GCC works. |
-| Write the binary into the checkout | `inferred`: `/tmp` keeps build output out of the mounted repository. |
+| `mojo run` instead of build then run | Building a binary also proves that linking with GCC works. |
+| Write the binary into the checkout | `/tmp` keeps build output out of the mounted repository. |
 
 ## Pitfalls and failure modes
 
