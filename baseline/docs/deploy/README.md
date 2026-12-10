@@ -28,6 +28,8 @@ flowchart TB
 | Local | Development | `podman build`, then `podman run` with the checkout mounted | ARM on the machine this was checked on. `.pixi/` persists in the checkout. |
 | CI | Checks a pull request and pushes to `main` | A new runner for each job | x86-64. Runs with `--locked`. Nothing persists between runs. |
 
+A program built in either needs glibc 2.34 or newer where it runs, such as Ubuntu 22.04 or Debian 12 ([ADR](../../adr/mojo-is-pinned-and-installed-with-pixi.md)).
+
 ## Configuration and secrets
 
 No workflow reads a secret, and no program reads an environment variable the repository defines.
@@ -45,7 +47,7 @@ No workflow reads a secret, and no program reads an environment variable the rep
 | `node-version` | Node for the Mermaid renderer in CI | `22` | `.github/workflows/baseline.yml` | no |
 | `@mermaid-js/mermaid-cli` | Renders diagrams in CI | major version `12` | `.github/workflows/baseline.yml` | no |
 | `flow` | How the baseline flow starts | `auto` | `baseline/baseline.yml` | no |
-| `documents_skipped` | Document families not required | `[]` | `baseline/baseline.yml` | no |
+| `documents_skipped` | Document families not required | `[features]` | `baseline/baseline.yml` | no |
 
 ## Pipeline
 
@@ -64,19 +66,19 @@ flowchart LR
 
 `foundations.yml` holds the first three jobs and `baseline.yml` the last, which also runs on a push to `master`. No job produces an artifact, tags a version or promotes anything. The jobs are explained in [Check a pull request](../course/02-check-a-pull-request.md).
 
-All four passed on pull request 5 at `9c44bc8`.
+All four passed on pull request 5 at `ab5f046`.
 
 ## Deploying and rolling back
 
 Getting a change in:
 
 1. Run the checks locally.
-   - `python3 .github/scripts/check_flags.py` ran on `9c44bc8`: `no open flags`.
-   - `python3 .github/scripts/check_no_python.py` ran on `9c44bc8`: `no Python in Mojo code`.
-   - `python3 baseline/check.py` ran on `9c44bc8`: 0 errors.
+   - `python3 .github/scripts/check_flags.py` ran on `ab5f046`: `no open flags`.
+   - `python3 .github/scripts/check_no_python.py` ran on `ab5f046`: `no Python in Mojo code`.
+   - `python3 baseline/check.py` ran on `ab5f046`: 0 errors.
 2. Build and run in the container.
-   - `podman build -t mojo-at-rest -f Containerfile .` ran on `9c44bc8`: succeeded, from cache.
-   - `podman run --rm -v "$PWD":/workspace mojo-at-rest pixi run --locked hello` ran on `9c44bc8`: `Mojo is working`.
+   - `podman build -t mojo-at-rest -f Containerfile .` ran on `ab5f046`: succeeded, from cache.
+   - `podman run --rm -v "$PWD":/workspace mojo-at-rest pixi run --locked hello` ran on `ab5f046`: `Mojo is working`.
 3. Open the pull request. Stacked pull requests use `gh stack` ([standard](../../standards/stacked-prs-use-gh-stack.md)), and the title is the branch name ([standard](../../standards/pr-title-matches-branch-name.md)): `gh stack submit --open`, `not run` as part of this check.
 4. Merge on GitHub once the four jobs pass. `not run`.
 
