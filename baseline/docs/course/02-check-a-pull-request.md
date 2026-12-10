@@ -71,13 +71,15 @@ Mojo files end in `.mojo` or `.🔥`. `-z` separates names with a null byte, so 
 
 ```python
 USES_PYTHON = re.compile(
-    r"^\s*(from|import)\s+(std\.)?python\b"
+    r"^\s*from\s+(std\.)?python\b"
+    # `import` takes a list, so python may come after other modules.
+    r"|^\s*import\s+([\w.]+(\s+as\s+\w+)?\s*,\s*)*(std\.)?python\b"
     r"|^\s*from\s+std\s+import\s.*\bpython\b"
     r"|\bstd\.python\."
 )
 ```
 
-Mojo can import Python modules through its `python` module, which is what these three patterns look for.
+Mojo can import Python modules through its `python` module, which is what these four patterns look for. The second one skips over any earlier names, so `import os, python` is caught.
 
 ### 4. Mojo runs on x86-64
 
@@ -112,10 +114,9 @@ It reads only `baseline/`: required sections in documents, Mermaid blocks, links
 
 | What goes wrong | How it shows |
 |---|---|
-| A status written `status: Approved` | `no status line saying open, approved or rejected`. The match is case sensitive (tried on a copy of `9c44bc8`). |
+| A status written `status: Approved` | `no status line saying open, approved or rejected`. The match is case sensitive (tried on a copy of `ab5f046`). |
 | A flag in a subfolder of `flags/` | Not read: the script lists `*.md` directly in `flags/`. |
 | A new Mojo file that git does not track yet | The Python check passes locally because it only reads `git ls-files`. |
-| `import os, python` | Passes the Python check (tried against its pattern). |
 | Python reached through a direct C call | Passes the Python check, as [flag 0005](../../../flags/0005-how-python-is-detected.md) says. |
 | A failed check | The workflow files only report it. Whether it blocks merging is a GitHub repository setting that no file here holds. |
 
@@ -123,4 +124,4 @@ It reads only `baseline/`: required sections in documents, Mermaid blocks, links
 
 1. Add `flags/0006-try.md` containing `status: open` and run `python3 .github/scripts/check_flags.py`. Expected: `flags/0006-try.md: open, waiting for review`, exit code 1.
 2. Add `from python import Python` to `toolchain/hello.mojo` and run `python3 .github/scripts/check_no_python.py`. Expected: it names the file and line with `Mojo code must not use Python`.
-3. Change that line to `import os, python` and run it again. Expected: `no Python in Mojo code`, which shows the gap in the pattern.
+3. Change that line to `import os, python` and run it again. Expected: it is still reported, because the pattern looks through the whole import list.

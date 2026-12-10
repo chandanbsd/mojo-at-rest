@@ -66,7 +66,7 @@ gcc = ">=16.2.0,<17"
 sysroot_linux-64 = "==2.34"
 ```
 
-glibc is Linux's C standard library. A sysroot is the set of headers and libraries a compiler builds against. A `[target.<platform>.dependencies]` table applies to that platform only, and there is a matching one for `linux-aarch64`.
+glibc is Linux's C standard library. A sysroot is the set of headers and libraries a compiler builds against. A `[target.<platform>.dependencies]` table applies to that platform only, and there is a matching one for `linux-aarch64`. A program built this way needs glibc 2.34 or newer where it runs, such as Ubuntu 22.04 or Debian 12 ([ADR](../../adr/mojo-is-pinned-and-installed-with-pixi.md)).
 
 ### 4. The task
 
@@ -89,7 +89,7 @@ def main():
 
 `def` declares a function and indentation delimits its body. `main` is where a Mojo program starts. `#` begins a comment.
 
-Result, ran on `9c44bc8` (ARM, Podman 6.1.4):
+Result, ran on `ab5f046` (ARM, Podman 6.1.4):
 
 ```text
 Pixi task (hello): mojo build toolchain/hello.mojo -o /tmp/hello && /tmp/hello
@@ -103,6 +103,7 @@ Mojo is working
 | Develop natively on the Mac | The [ADR](../../adr/linux-only-developed-in-podman.md): each low-level piece is written once and what is tested is what ships. |
 | Install Mojo without pixi | The [ADR](../../adr/mojo-is-pinned-and-installed-with-pixi.md): every build uses the same compiler, and one lockfile pins Mojo and the C libraries together. |
 | Start from a plain Ubuntu or Debian image | [Flag 0001](../../../flags/0001-container-base-image.md): the pixi image makes the shortest file, and pixi's makers publish it. |
+| Build against an older glibc, so programs run on older servers | The [ADR](../../adr/mojo-is-pinned-and-installed-with-pixi.md): needing glibc 2.34 is a Mojo 1.2.0 limitation the engineer accepted. |
 | Clang as the C compiler | [Flag 0002](../../../flags/0002-gcc-as-c-compiler.md): GCC is the usual compiler on Linux. |
 | Put the program in another folder | [Flag 0003](../../../flags/0003-hello-program.md): `toolchain/` keeps the check apart from framework code. |
 | `mojo run` instead of build then run | `inferred`: building a binary also proves that linking with GCC works. |
@@ -112,10 +113,11 @@ Mojo is working
 
 | What goes wrong | How it shows |
 |---|---|
-| `pixi.toml` changed but `pixi.lock` did not, with `--locked` | `lock file not up-to-date with the workspace` (tried on a copy of `9c44bc8`). CI uses `--locked`. |
+| `pixi.toml` changed but `pixi.lock` did not, with `--locked` | `lock file not up-to-date with the workspace` (tried on a copy of `ab5f046`). CI uses `--locked`. |
 | The same change without `--locked` | `not run`: pixi is expected to rewrite `pixi.lock`, so check `git status`. |
 | pixi run directly on macOS | `not run`: `platforms` lists Linux only. Use the container. |
 | The sysroot pin is removed | `not run`: the comment in `pixi.toml` says the default sysroot is older than Mojo 1.2.0 needs. |
+| A built program is run on a system with glibc older than 2.34 | `not run`: the [ADR](../../adr/mojo-is-pinned-and-installed-with-pixi.md) says 2.34 or newer is needed. |
 | Disk use | `.pixi/` in the checkout measured 1.8 GB (`du -sh .pixi`). `.gitignore` excludes it. |
 | Looking for the binary afterwards | `/tmp/hello` is inside the container and is gone when `--rm` removes it. |
 
