@@ -37,7 +37,7 @@ stateDiagram-v2
 - [ ] A container file in the repository, run with Podman on the engineer's Mac, gives a Linux environment where a Mojo program compiles and runs.
 - [ ] CI shows the same program compiling and running on Linux x86-64.
 - [ ] A `flags/` folder holds one file per flag and says what a flag records.
-- [ ] The GitHub repository is public.
+- [ ] The GitHub repository is public, with an Apache 2.0 license.
 - [ ] A pull request with an open flag fails CI, and GitHub refuses to merge it.
 - [ ] CI fails when Mojo code in the repository uses Python.
 - [ ] The standard and the ADRs listed under Settles are written.
@@ -127,6 +127,11 @@ Not taken: none discussed.
 The framework takes the essence of other frameworks and translates selected areas into Mojo. The engineer selects which areas (D1).
 Why: the engineer's requirement.
 Not taken: none discussed.
+
+### D16. The repository is licensed under Apache 2.0
+Anyone may use and change the code, including commercially.
+Why: the engineer's choice.
+Not taken: no license, the recommendation, which would have kept all rights with the engineer.
 
 ## Settles
 
