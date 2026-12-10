@@ -40,7 +40,8 @@ stateDiagram-v2
 - [ ] The GitHub repository is public.
 - [ ] A pull request with an open flag fails CI, and GitHub refuses to merge it.
 - [ ] CI fails when Mojo code in the repository uses Python.
-- [ ] The standard and the three ADRs listed under Settles are written.
+- [ ] The standard and the ADRs listed under Settles are written.
+- [ ] There are no unit tests or integration tests.
 - [ ] There is no framework code. The HTTP server is designed next, in its own file.
 
 ## Arrival decisions
@@ -112,9 +113,25 @@ Not taken: dependency injection first, because nothing could be served yet. The 
 Why: GitHub enforces the merge block (D3) for free only on a public repository.
 Not taken: GitHub Pro, the recommendation, which keeps the code private for a monthly fee. Staying private on the free plan, because a failing check would not stop a merge.
 
+### D13. No unit or integration tests until the engineer designs the test suite
+No tests of any kind are written until the engineer decides that the time has come and how the suite works. Code written before then must still support extensive testing in the near future.
+Why: the engineer will determine how the test suite is implemented.
+Not taken: writing tests alongside each feature, because it would settle the test suite before the engineer has designed it.
+
+### D14. Everything is mnemonic, idiomatic Mojo
+Names and APIs are easy to remember, and code is written the way Mojo is meant to be written.
+Why: the engineer's requirement.
+Not taken: none discussed.
+
+### D15. Other frameworks are inspiration, translated into Mojo
+The framework takes the essence of other frameworks and translates selected areas into Mojo. The engineer selects which areas (D1).
+Why: the engineer's requirement.
+Not taken: none discussed.
+
 ## Settles
 
 - Standard: the engineer decides what shapes the framework; small details are flagged, and an open flag blocks the merge (D1, D2, D3).
 - ADR: the framework is its own Mojo code plus approved C libraries, with no Python at runtime, no community Mojo packages and no custom cryptography (D4, D5).
 - ADR: Mojo is pinned to a stable release and installed with pixi (D6, D7).
 - ADR: Linux only, on x86-64 and ARM, developed in a Podman container (D8, D9, D10).
+- ADR: no unit or integration tests until the engineer designs the test suite; code stays ready for extensive testing (D13).
