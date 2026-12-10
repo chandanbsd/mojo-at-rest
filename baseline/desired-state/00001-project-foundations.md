@@ -40,7 +40,7 @@ stateDiagram-v2
 - [ ] The GitHub repository is public, with an Apache 2.0 license.
 - [ ] A pull request with an open flag fails CI, and GitHub refuses to merge it.
 - [ ] CI fails when Mojo code in the repository uses Python.
-- [ ] The standard and the ADRs listed under Settles are written.
+- [ ] The standards and ADRs listed under Settles are written.
 - [ ] There are no unit tests or integration tests.
 - [ ] There is no framework code. The HTTP server is designed next, in its own file.
 
@@ -140,3 +140,5 @@ Not taken: no license, the recommendation, which would have kept all rights with
 - ADR: Mojo is pinned to a stable release and installed with pixi (D6, D7).
 - ADR: Linux only, on x86-64 and ARM, developed in a Podman container (D8, D9, D10).
 - ADR: no unit or integration tests until the engineer designs the test suite; code stays ready for extensive testing (D13).
+- Standard: all code is mnemonic, idiomatic Mojo (D14).
+- ADR: other frameworks are inspiration; selected ideas are translated into Mojo (D15).
