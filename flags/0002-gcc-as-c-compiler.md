@@ -1,5 +1,5 @@
 # 0002 The C compiler is GCC 16
-status: open
+status: approved
 code: pixi.toml
 
 Assumed: Mojo links programs with GCC, held to major version 16.

@@ -25,6 +25,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      # FLAG-0004
       - run: podman build -t mojo-at-rest -f Containerfile .
       - run: podman run --rm -v "$PWD":/workspace mojo-at-rest pixi run --locked hello

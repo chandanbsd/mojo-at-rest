@@ -1,5 +1,5 @@
 # 0005 "Uses Python" means a Mojo file imports Mojo's python module
-status: open
+status: approved
 code: .github/scripts/check_no_python.py
 
 Assumed: the check reads `.mojo` files and fails on an import of, or reference to, the `python` module.

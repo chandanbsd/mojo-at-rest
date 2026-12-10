@@ -1,5 +1,5 @@
 # 0004 CI builds Mojo inside the same container as development
-status: open
+status: approved
 code: .github/workflows/foundations.yml
 
 Assumed: CI builds the `Containerfile` with Podman and runs the hello program in it.
